@@ -1,0 +1,16 @@
+Why your command failed:
+------------------------
+You compiled the code using:
+    gcc fa1.c -o fa1
+
+This created a compiled binary executable named "fa1" (without the .c extension).
+However, you tried to run:
+    ./fa1.c
+
+Since "fa1.c" is a raw text source code file, the operating system cannot execute it directly, leading to the "permission denied" error.
+
+How to fix it and run the program:
+----------------------------------
+To run the compiled binary, run the file WITHOUT the ".c" extension:
+
+    ./fa1

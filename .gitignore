@@ -1,0 +1,11 @@
+# Ignore all files by default (like compiled binaries)
+*
+
+# Do not ignore directories
+!*/
+
+# Keep source code and documentation files
+!*.c
+!*.txt
+!*.md
+!.gitignore

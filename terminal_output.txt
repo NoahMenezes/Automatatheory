@@ -1,0 +1,308 @@
+noah@fedora  ~/Desktop/ATFL  gcc fa1.c -o fa1                                                          
+ noah@fedora  ~/Desktop/ATFL  ./fa1                                                                     
+Enter a string (Press Ctrl+C to exit): int
+Entered string is a C keyword
+
+Enter a string (Press Ctrl+C to exit): float
+Entered string is a C keyword
+
+Enter a string (Press Ctrl+C to exit): noah
+Entered string is a valid identifier
+
+Enter a string (Press Ctrl+C to exit): 54321
+Entered string is a number
+
+Enter a string (Press Ctrl+C to exit): 1245
+Entered string is a number
+
+Enter a string (Press Ctrl+C to exit): ^C
+ ✘ noah@fedora  ~/Desktop/ATFL  gcc DeterministicFiniteAutomata2.c -o DeterministicFiniteAutomata2        
+ noah@fedora  ~/Desktop/ATFL  ./DeterministicFiniteAutomata2                                            
+Enter number of states: 2
+Enter number of symbols: 2
+
+Enter transitions:
+State q0 on 'a' -> q1
+State q0 on 'b' -> q0
+State q1 on 'a' -> q1
+State q1 on 'b' -> q0
+
+Enter number of final states: 1
+Enter final states: 1
+
+
+Enter string: abba
+
+Steps:
+δ*(q0, abba)
+        = δ(δ(δ(δ(q0, a), b), b), a)
+        = δ(δ(δ(q1, b), b), a)
+        = δ(δ(q0, b), a)
+        = δ(q0, a)
+        = q1
+
+ : Accepted
+
+Continue? (1=Yes, 0=No): aaa
+
+
+Enter string: 
+Steps:
+δ*(q0, aaa)
+        = δ(δ(δ(q0, a), a), a)
+        = δ(δ(q1, a), a)
+        = δ(q1, a)
+        = q1
+
+ : Accepted
+
+Continue? (1=Yes, 0=No): 0
+ noah@fedora  ~/Desktop/ATFL  gcc Non-deterministicFiniteAutomata3.c -o Non-deterministicFiniteAutomata3
+ noah@fedora  ~/Desktop/ATFL  ./Non-deterministicFiniteAutomata3                                        
+Enter number of states: 3
+Enter number of symbols: 2
+
+Enter transitions:
+State q0 on 'a' -> q^C
+ ✘ noah@fedora  ~/Desktop/ATFL  ./Non-deterministicFiniteAutomata3
+Enter number of states: 4
+Enter number of symbols: 2
+
+Enter transitions:
+State q0 on 'a' -> q1
+State q0 on 'b' -> q^C
+ ✘ noah@fedora  ~/Desktop/ATFL  ./Non-deterministicFiniteAutomata3
+Enter number of states: 4
+Enter number of symbols: 2
+
+Enter transitions:
+State q0 on 'a' -> q0
+State q0 on 'b' -> q1
+State q1 on 'a' -> q0
+State q1 on 'b' -> q2
+State q2 on 'a' -> q3
+State q2 on 'b' -> q1
+State q3 on 'a' -> q0
+State q3 on 'b' -> q1
+
+Enter number of final states: 1
+Enter final states: 1
+
+
+Enter string: b
+
+Steps:
+δ*(q0, b)
+        = δ(q0, b)
+        = q1
+
+ : Accepted
+
+Continue? (1=Yes, 0=No): bb 
+
+
+Enter string: 
+Steps:
+δ*(q0, bb)
+        = δ(δ(q0, b), b)
+        = δ(q1, b)
+        = q2
+
+ : Rejected
+
+Continue? (1=Yes, 0=No): bba
+
+
+Enter string: 
+Steps:
+δ*(q0, bba)
+        = δ(δ(δ(q0, b), b), a)
+        = δ(δ(q1, b), a)
+        = δ(q2, a)
+        = q3
+
+ : Rejected
+
+Continue? (1=Yes, 0=No): 0
+ noah@fedora  ~/Desktop/ATFL  gcc MealyMoore4.c -o MealyMoore4                                          
+ noah@fedora  ~/Desktop/ATFL  ./MealyMoore4                                                           
+Enter total number of states: 4
+Enter number of input symbols: 2
+Enter the input symbols (e.g., 0 1): 0 1
+Enter the start state (0 to 3): 0
+
+ Define Transitions (δ) and Outputs (λ)
+δ(q0, 0) = q0
+λ(q0, 0) = 0
+δ(q0, 1) = q1
+λ(q0, 1) = 0
+δ(q1, 0) = q0
+λ(q1, 0) = 0
+δ(q1, 1) = q2
+λ(q1, 1) = 0
+δ(q2, 0) = q3
+λ(q2, 0) = 0
+δ(q2, 1) = q1
+λ(q2, 1) = 0
+δ(q3, 0) = q0
+λ(q3, 0) = 0
+δ(q3, 1) = q1
+λ(q3, 1) = 1
+
+Mealy Machine Ready: 
+ State Transition & Output Table 
+State   Input '0'       Input '1'
+        Next(δ)  Out(λ)  Next(δ)  Out(λ)  q0    q0   0 q1   0 
+q1      q0   0 q2   0 
+q2      q3   0 q1   0 
+q3      q0   0 q1   1 
+
+MENU:
+1. Process String
+2. Exit
+Enter Choice: 1
+
+Enter input string to process: 1 
+
+ Processing Trace 
+ Read: '1' | λ(q0, 1) = 0 | δ(q0, 1) = q1
+
+Conclusion:
+Input String  : 1
+Output String : 0
+Final State   : q1
+
+MENU:
+1. Process String
+2. Exit
+Enter Choice: 1
+
+Enter input string to process: 1101
+
+ Processing Trace 
+ Read: '1' | λ(q0, 1) = 0 | δ(q0, 1) = q1
+ Read: '1' | λ(q1, 1) = 0 | δ(q1, 1) = q2
+ Read: '0' | λ(q2, 0) = 0 | δ(q2, 0) = q3
+ Read: '1' | λ(q3, 1) = 1 | δ(q3, 1) = q1
+
+Conclusion:
+Input String  : 1101
+Output String : 0001
+Final State   : q1
+
+MENU:
+1. Process String
+2. Exit
+Enter Choice: 2
+Exiting Program!
+ noah@fedora  ~/Desktop/ATFL  gcc MealyMoore4.c -o MealyMoore4 
+ noah@fedora  ~/Desktop/ATFL  ./MealyMoore4 
+Enter total number of states: ^C
+ ✘ noah@fedora  ~/Desktop/ATFL  gcc cfg6.c -o cfg6 
+ noah@fedora  ~/Desktop/ATFL  ./cfg6 
+Enter number of grammar rules: 4
+Enter grammar rules in the form A -> aB | b | ^
+ Rule 1: S->AB|AD|aS
+ Rule 2: A->aAb|ab
+ Rule 3: C->cC|c
+ Rule 4: D-> bDc |bc | bcC
+Enter start symbol: S
+
+--- Grammar ---
+ S -> AB | AD | aS
+ A -> aAb | ab
+ C -> cC | c
+ D -> bDc | bc | bcC
+ Start symbol: S
+
+
+Enter string to check (or 'exit' to quit): aaabbbcc 
+String can be derived using BOTH leftmost and rightmost derivations.
+Leftmost : S -> aS -> aAD -> aaAbD -> aaabbD -> aaabbbcC -> aaabbbcc
+Rightmost : S -> aS -> aAD -> aAbcC -> aAbcc -> aaAbbcc -> aaabbbcc
+
+Enter string to check (or 'exit' to quit): aabbc
+String can be derived using BOTH leftmost and rightmost derivations.
+Leftmost : S -> aS -> aAD -> aabD -> aabbc
+Rightmost : S -> aS -> aAD -> aAbc -> aabbc
+
+Enter string to check (or 'exit' to quit): exigt
+The string CANNOT be derived from the grammar.
+
+Enter string to check (or 'exit' to quit): exit
+Goodbye!
+ noah@fedora  ~/Desktop/ATFL  gcc pda7.c -o pda7 
+ noah@fedora  ~/Desktop/ATFL  ./pda7 
+Use '$' to denote ε (epsilon)
+Enter total number of states: 4
+Enter number of input symbols (excluding ε): 2
+Enter input symbols (e.g., a b): 0 1
+Enter number of stack symbols: 0
+Enter stack symbols (e.g., A Z0): Enter start state (0 to 3): 0
+Enter initial stack symbol (e.g., Z): 0
+Enter number of final states: ^C
+ ✘ noah@fedora  ~/Desktop/ATFL  gcc pda7.c -o pda7
+ noah@fedora  ~/Desktop/ATFL  ./pda7      
+Use '$' to denote ε (epsilon)
+Enter total number of states: 2
+Enter number of input symbols (excluding ε): 2
+Enter input symbols (e.g., a b): a b 
+Enter number of stack symbols: 2
+Enter stack symbols (e.g., A Z0): A Z
+Enter start state (0 to 1): 0
+Enter initial stack symbol (e.g., Z): Z
+Enter number of final states: 1
+Enter final states: 1
+Enter number of transitions: 4
+
+Define Transitions:
+For each transition enter: from_state input_symbol stack_top to_state push_string
+ Use '$' for ε in input_symbol or push_string
+ push_string is pushed so that the FIRST character is the NEW top
+ Example: 0 a Z 1 AZ means δ(q0, a, Z) = (q1, AZ) → A on top
+
+Transition 1 : 0 a Z 0 AZ
+Transition 2 : 0 a A 0 AA
+Transition 3 : 0 b A 0 $
+Transition 4 : 0 $ A 1 A
+
+PDA Machine Components M = (Q, Σ, Γ, δ, q0, Z0, F)
+Q = { q0 q1 }
+Σ = { a b }
+Γ = { A Z }
+q0 = q0
+Z0 = Z
+F = { q1 }
+
+Transition Function (δ):
+δ     Input    Stack Top  To State Push (top→bottom)
+δ(q0, a, Z) = (q0, AZ)
+δ(q0, a, A) = (q0, AA)
+δ(q0, b, A) = (q0, ε)
+δ(q0, ε, A) = (q1, A)
+
+MENU:
+1. Test String
+2. Exit!
+Enter Choice: 1
+Enter input string to validate (use '$' for ε / empty): aaabb
+
+Instantaneous Description (ID) Trace:
+(q0, aaabb, Z)
+ ⊢ (q0, aabb, AZ)
+ ⊢ (q0, abb, AAZ)
+ ⊢ (q0, bb, AAAZ)
+ ⊢ (q0, b, AAZ)
+ ⊢ (q0, ε, AZ)
+ ⊢ (q1, ε, AZ)
+Ending State        : q1
+Final States (F)    : { q1 }
+Condition        : q1 ∈ F
+Result    : String 'aaabb' is ACCEPTED!
+
+MENU:
+1. Test String
+2. Exit!
+Enter Choice: 2
+Exiting Program!
+ noah@fedora  ~/Desktop/ATFL  
